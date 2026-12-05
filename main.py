@@ -3,7 +3,19 @@ from fastapi import FastAPI
 import firebase_admin
 from firebase_admin import credentials, messaging
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI()
+
+# --- यहाँ से पेस्ट करें ---
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # यह किसी भी HTML पेज को रिक्वेस्ट भेजने की अनुमति देता है
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 cred = credentials.Certificate("firebase-key.json")
 firebase_admin.initialize_app(cred)
