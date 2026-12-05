@@ -1,3 +1,5 @@
+import json
+import os
 import random
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -5,7 +7,6 @@ import firebase_admin
 from firebase_admin import credentials, messaging
 
 app = FastAPI()
-
 
 app.add_middleware(
     CORSMiddleware,
@@ -15,12 +16,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Firebase initialize karein
+# Render Environment Variable se Firebase Key load karein
 if not firebase_admin._apps:
-  cred = credentials.Certificate("firebase-key.json")
+  firebase_json = os.environ.get("FIREBASE_CREDENTIALS")
+  if firebase_json:
+    cred_dict = json.loads(firebase_json)
+    cred = credentials.Certificate(cred_dict)
+  else:
+    cred = credentials.Certificate("firebase-key.json")
   firebase_admin.initialize_app(cred)
 
-# Apne mobile app se copy kiya hua naya token yahan dalein
 MOBILE_DEVICE_TOKEN = "fZvik3IbSNyXHDAC1yXZEc:APA91bEXnu6RmzlPuehy7wA_n_OE-C-S_FvPRlEv9SiZhE8vgW-XCcWws3tzqDlzniv6Y-vS5jz0wtgY-LT4PAPbZZbVrqKlEUxLd1N1dRCt0J2fTbXb_HA"
 
 
@@ -44,5 +49,4 @@ def trigger_sms(phone: str, key: str = ""):
     response = messaging.send(message)
     return {"status": "OTP Sent ✅", "otp": otp, "message_id": response}
   except Exception as e:
-    # Ab Internal Server Error ki jagah exact kaaran screen par dikhega
     return {"status": "Error ❌", "reason": str(e)}
