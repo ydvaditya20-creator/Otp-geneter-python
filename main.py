@@ -6,6 +6,7 @@ from firebase_admin import credentials, messaging
 
 app = FastAPI()
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
