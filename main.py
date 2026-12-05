@@ -8,7 +8,7 @@ app = FastAPI()
 cred = credentials.Certificate("firebase-key.json")
 firebase_admin.initialize_app(cred)
 
-MOBILE_DEVICE_TOKEN = "YAHAN_APNA_COPY_KIYA_HUA_TOKEN_DALEIN"
+MOBILE_DEVICE_TOKEN = "fZvik3IbSNyXHDAC1yXZEc:APA91bEXnu6RmzlPuehy7wA_n_OE-C-S_FvPRlEv9SiZhE8vgW-XCcWws3tzqDlzniv6Y-vS5jz0wtgY-LT4PAPbZZbVrqKlEUxLd1N1dRCt0J2fTbXb_HA"
 
 
 @app.get("/send-otp")
